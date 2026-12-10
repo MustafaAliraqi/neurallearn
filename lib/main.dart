@@ -198,7 +198,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               leading: Container(width: 42, height: 42, decoration: BoxDecoration(color: const Color(0xFFEDF3F2), borderRadius: BorderRadius.circular(13)), child: Icon(_kindIcon(entry.kind), color: const Color(0xFF376B70))),
-              title: Text(entry.title, style: const TextStyle(fontWeight: FontWeight.w650)),
+              title: Text(entry.title, style: const TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Padding(padding: const EdgeInsets.only(top: 5), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 if (entry.content.isNotEmpty) Text(entry.content, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFF718087))),
                 if (entry.source.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 5), child: Text(entry.source, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFF568080), fontSize: 12))),
