@@ -1,3 +1,6 @@
+// Flutter 3.50 temporarily deprecates the Material library during its package migration.
+// Keep the stable cross-platform Material API until the replacement reaches stable parity.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
@@ -121,7 +124,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
         content: SizedBox(width: 440, child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
           TextField(controller: title, autofocus: true, decoration: const InputDecoration(labelText: 'Title', hintText: 'A clear name for this item')),
           const SizedBox(height: 12),
-          DropdownButtonFormField<EntryKind>(value: kind, decoration: const InputDecoration(labelText: 'Entry type'), items: EntryKind.values.map((k) => DropdownMenuItem(value: k, child: Text(_kindName(k)))).toList(), onChanged: (v) => refresh(() => kind = v ?? EntryKind.concept)),
+          DropdownButtonFormField<EntryKind>(initialValue: kind, decoration: const InputDecoration(labelText: 'Entry type'), items: EntryKind.values.map((k) => DropdownMenuItem(value: k, child: Text(_kindName(k)))).toList(), onChanged: (v) => refresh(() => kind = v ?? EntryKind.concept)),
           const SizedBox(height: 12),
           TextField(controller: content, minLines: 3, maxLines: 6, decoration: const InputDecoration(labelText: 'Notes', hintText: 'What do you want to remember?')),
           const SizedBox(height: 12),
