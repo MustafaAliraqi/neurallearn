@@ -297,7 +297,7 @@ class _GraphPainter extends CustomPainter {
       canvas.drawCircle(point, 9, nodePaint);
       textPainter.text = TextSpan(text: nodes[i].label, style: const TextStyle(color: Color(0xFF172A3A), fontSize: 10, fontWeight: FontWeight.w600));
       textPainter.layout(maxWidth: 90);
-      final offset = Offset((point.dx - textPainter.width / 2).clamp(0, size.width - textPainter.width), (point.dy + 12).clamp(0, size.height - textPainter.height));
+      final offset = Offset((point.dx - textPainter.width / 2).clamp(0, size.width - textPainter.width).toDouble(), (point.dy + 12).clamp(0, size.height - textPainter.height).toDouble());
       textPainter.paint(canvas, offset);
     }
   }
