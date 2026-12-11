@@ -14,8 +14,26 @@ permissions:
   contents: write
 
 jobs:
+  verify:
+    name: Analyze and test before release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate platform projects
+        run: flutter create . --platforms=android,ios,windows,macos --org com.neurallearn
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
   android:
     name: Android release APK
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +53,7 @@ jobs:
 
   apple:
     name: iOS and macOS release builds
+    needs: verify
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +80,7 @@ jobs:
 
   windows:
     name: Windows release build
+    needs: verify
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
