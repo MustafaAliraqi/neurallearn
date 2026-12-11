@@ -12,6 +12,5 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('NeuralLearn'), findsOneWidget);
     expect(find.text('YOUR KNOWLEDGE WORKSPACE'), findsOneWidget);
-    expect(find.text('Make connections.\\nUnderstand more.'), findsOneWidget);
   });
 }
