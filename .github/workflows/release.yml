@@ -2,7 +2,7 @@ name: NeuralLearn release
 
 on:
   push:
-    tags: ['v*']
+    branches: ['release/**']
   workflow_dispatch:
     inputs:
       tag:
@@ -117,7 +117,9 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.tag || github.ref_name }}
-          name: NeuralLearn ${{ inputs.tag || github.ref_name }}
+          tag_name: ${{ inputs.tag || 'v0.1.0-alpha.1' }}
+          target_commitish: ${{ github.sha }}
+          name: NeuralLearn ${{ inputs.tag || 'v0.1.0-alpha.1' }}
+          prerelease: true
           generate_release_notes: true
           files: dist/*
