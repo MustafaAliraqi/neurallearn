@@ -50,6 +50,9 @@ class _GraphScreenState extends State<GraphScreen> {
   Future<void> _addNode() async {
     final label = TextEditingController();
     final description = TextEditingController();
+    final sourceUri = TextEditingController();
+    final documentHash = TextEditingController();
+    final anchor = TextEditingController();
     GraphNodeType type = GraphNodeType.concept;
     final result = await showDialog<GraphNode>(
       context: context,
@@ -66,6 +69,12 @@ class _GraphScreenState extends State<GraphScreen> {
           ),
           const SizedBox(height: 12),
           TextField(controller: description, minLines: 2, maxLines: 4, decoration: const InputDecoration(labelText: 'Description / source context')),
+          const SizedBox(height: 10),
+          TextField(controller: sourceUri, decoration: const InputDecoration(labelText: 'Source URI (optional)')),
+          const SizedBox(height: 10),
+          TextField(controller: documentHash, decoration: const InputDecoration(labelText: 'Document SHA-256 (optional)')),
+          const SizedBox(height: 10),
+          TextField(controller: anchor, decoration: const InputDecoration(labelText: 'Passage anchor (optional)')),
         ])),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
@@ -73,12 +82,12 @@ class _GraphScreenState extends State<GraphScreen> {
             final name = label.text.trim();
             if (name.isEmpty) return;
             final now = DateTime.now().toUtc();
-            Navigator.pop(context, GraphNode(id: now.microsecondsSinceEpoch.toString(), type: type, label: name, description: description.text.trim(), createdAt: now, updatedAt: now));
+            Navigator.pop(context, GraphNode(id: now.microsecondsSinceEpoch.toString(), type: type, label: name, description: description.text.trim(), sourceUri: sourceUri.text.trim().isEmpty ? null : sourceUri.text.trim(), documentHash: documentHash.text.trim().isEmpty ? null : documentHash.text.trim(), anchor: anchor.text.trim().isEmpty ? null : anchor.text.trim(), createdAt: now, updatedAt: now));
           }, child: const Text('Add node')),
         ],
       )),
     );
-    label.dispose(); description.dispose();
+    label.dispose(); description.dispose(); sourceUri.dispose(); documentHash.dispose(); anchor.dispose();
     if (result == null) return;
     setState(() => _graph.addNode(result));
     await _persist();
@@ -154,6 +163,11 @@ class _GraphScreenState extends State<GraphScreen> {
     } catch (error) {
       _message('Import rejected: $error');
     }
+  }
+
+  Future<void> _removeEdge(GraphEdge edge) async {
+    setState(() => _graph.removeEdge(edge.id));
+    await _persist();
   }
 
   Future<void> _removeNode(GraphNode node) async {
@@ -246,7 +260,7 @@ class _GraphScreenState extends State<GraphScreen> {
               else ..._graph.edges.map((edge) {
                 final from = _graph.node(edge.from)?.label ?? 'Missing node';
                 final to = _graph.node(edge.to)?.label ?? 'Missing node';
-                return ListTile(dense: true, leading: const Icon(Icons.arrow_right_alt), title: Text('$from → $to'), subtitle: Text('${_relationName(edge.relation)}${edge.note.isEmpty ? '' : ' · ${edge.note}'}'));
+                return ListTile(dense: true, leading: const Icon(Icons.arrow_right_alt), title: Text('$from → $to'), subtitle: Text('${_relationName(edge.relation)}${edge.note.isEmpty ? '' : ' · ${edge.note}'}${edge.confidence == null ? '' : ' · ${(edge.confidence! * 100).round()}% confidence'}'), trailing: IconButton(tooltip: 'Delete relationship', onPressed: () => _removeEdge(edge), icon: const Icon(Icons.close)));
               }),
             ]),
     );
