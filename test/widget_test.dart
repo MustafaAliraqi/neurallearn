@@ -11,7 +11,6 @@ void main() {
     await tester.pumpWidget(const NeuralLearnApp());
     await tester.pumpAndSettle();
     expect(find.text('NeuralLearn'), findsOneWidget);
-    expect(find.text('Knowledge library'), findsOneWidget);
-    expect(find.text('Start building your knowledge graph'), findsOneWidget);
+    expect(find.text('YOUR KNOWLEDGE WORKSPACE'), findsOneWidget);
   });
 }
