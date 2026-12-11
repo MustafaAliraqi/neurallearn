@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
+import 'presentation/graph_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -168,7 +169,7 @@ class _WorkspaceScreenState extends State<WorkspaceScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Row(children: [Container(width: 34, height: 34, decoration: BoxDecoration(color: const Color(0xFFDFEBE9), borderRadius: BorderRadius.circular(11)), child: const Icon(Icons.account_tree_rounded, color: Color(0xFF376B70), size: 20)), const SizedBox(width: 10), const Text('NeuralLearn', style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: -.4))]),
-        actions: [Padding(padding: const EdgeInsets.only(right: 16), child: FilledButton.icon(onPressed: _addEntry, icon: const Icon(Icons.add, size: 18), label: const Text('New entry')))],
+        actions: [IconButton(tooltip: 'Knowledge graph', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GraphScreen())), icon: const Icon(Icons.hub_outlined)), Padding(padding: const EdgeInsets.only(right: 16), child: FilledButton.icon(onPressed: _addEntry, icon: const Icon(Icons.add, size: 18), label: const Text('New entry')))],
       ),
       body: SafeArea(child: _loading ? const Center(child: CircularProgressIndicator()) : Center(
         child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1180), child: ListView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 32), children: [
