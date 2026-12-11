@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+// Flutter 3.50 is migrating Material APIs; keep the stable API until its replacement is available.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
